@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="clinic_dashboard_kpi_view_form" model="ir.ui.view">
+        <field name="name">clinic.dashboard.kpi.form</field>
+        <field name="model">clinic.dashboard.kpi</field>
+        <field name="arch" type="xml">
+            <form string="Executive Dashboard" create="0" edit="0" delete="0" class="o_dashboard">
+                <header>
+                    <button name="action_refresh" string="Perbarui Data" type="object" class="btn-primary" icon="fa-refresh"/>
+                </header>
+                <sheet>
+                    <div class="oe_title mb-4">
+                        <h1 class="text-primary"><i class="fa fa-line-chart me-2"/>Executive Clinic Dashboard</h1>
+                        <p class="text-muted">Ringkasan operasional klinik secara real-time.</p>
+                    </div>
+                    
+                    <div class="row g-3 mb-5">
+                        <div class="col-lg-3">
+                            <div class="card shadow-sm border-0 bg-info-light text-center p-3 h-100" style="background-color: #f0f9ff; border-radius: 15px;">
+                                <span class="text-info fw-bold text-uppercase small mb-2"><i class="fa fa-user me-1"/> Pasien Hari Ini</span>
+                                <h2 class="display-5 fw-bold mb-0 text-info"><field name="total_patient_today"/></h2>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card shadow-sm border-0 bg-success-light text-center p-3 h-100" style="background-color: #f0fdf4; border-radius: 15px;">
+                                <span class="text-success fw-bold text-uppercase small mb-2"><i class="fa fa-money me-1"/> Est. Omzet Hari Ini</span>
+                                <h2 class="display-5 fw-bold mb-0 text-success">
+                                    <field name="revenue_today" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card shadow-sm border-0 bg-warning-light text-center p-3 h-100" style="background-color: #fffbeb; border-radius: 15px;">
+                                <span class="text-warning fw-bold text-uppercase small mb-2"><i class="fa fa-clock-o me-1"/> Antrian Menunggu</span>
+                                <h2 class="display-5 fw-bold mb-0 text-warning"><field name="current_queue"/></h2>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card shadow-sm border-0 bg-primary-light text-center p-3 h-100" style="background-color: #f5f3ff; border-radius: 15px;">
+                                <span class="text-primary fw-bold text-uppercase small mb-2"><i class="fa fa-cloud-upload me-1"/> Kepatuhan SatuSehat</span>
+                                <h2 class="display-5 fw-bold mb-0 text-primary">
+                                    <field name="satusehat_score" widget="float" digits="[0,1]"/>%
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-3 mt-5">Analisa Lanjutan</h4>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm h-100" style="border-radius: 12px; transition: transform 0.2s;">
+                                <div class="card-header bg-primary text-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+                                    <h5 class="card-title mb-0 fw-bold">Analisa Pasien</h5>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <p class="text-muted flex-grow-1 small">Lihat tren kunjungan bulanan, demografi usia, dan diagnosa ICD-10 terpopuler.</p>
+                                    <button name="%(action_report_patient_view_graph)d" type="action" 
+                                            class="btn btn-outline-primary w-100" string="Buka Grafik Pasien"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm h-100" style="border-radius: 12px;">
+                                <div class="card-header bg-success text-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+                                    <h5 class="card-title mb-0 fw-bold">Laporan Keuangan</h5>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <p class="text-muted flex-grow-1 small">Analisa margin penjualan obat, jasa dokter, dan performa omzet harian.</p>
+                                    <button name="%(action_report_financial_view_graph)d" type="action" 
+                                            class="btn btn-outline-success w-100" string="Buka Grafik Keuangan"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm h-100" style="border-radius: 12px;">
+                                <div class="card-header bg-secondary text-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+                                    <h5 class="card-title mb-0 fw-bold">Monitoring SatuSehat</h5>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <p class="text-muted flex-grow-1 small">Pantau status sinkronisasi data rekam medis ke sistem Kemenkes RI.</p>
+                                    <button name="%(action_report_satusehat_view_graph)d" type="action" 
+                                            class="btn btn-outline-secondary w-100" string="Buka Monitoring"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_clinic_dashboard_main" model="ir.actions.act_window">
+        <field name="name">Dashboard Utama</field>
+        <field name="res_model">clinic.dashboard.kpi</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_clinic_reporting_root" name="Laporan" 
+              parent="clinic_core.menu_clinic_root" sequence="90" 
+              groups="clinic_core.group_clinic_manager"/>
+
+    <menuitem id="menu_clinic_dashboard_main" name="Executive Dashboard" 
+              parent="menu_clinic_reporting_root" sequence="1"
+              action="action_clinic_dashboard_main"/>
+
+    <menuitem id="menu_clinic_reporting_analysis" name="Analisa Bisnis" 
+              parent="menu_clinic_reporting_root" sequence="10"/>
+
+    <menuitem id="menu_clinic_report_patient" name="Analisa Pasien" 
+              parent="menu_clinic_reporting_analysis" sequence="1"
+              action="action_report_patient_view_graph"/>
+
+    <menuitem id="menu_clinic_report_financial" name="Analisa Keuangan" 
+              parent="menu_clinic_reporting_analysis" sequence="2"
+              action="action_report_financial_view_graph"/>
+              
+    <menuitem id="menu_clinic_report_satusehat" name="Monitoring SatuSehat" 
+              parent="menu_clinic_reporting_analysis" sequence="3"
+              action="action_report_satusehat_view_graph"/>
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clinic_dashboard_kpi,clinic.dashboard.kpi,model_clinic_dashboard_kpi,clinic_core.group_clinic_user,1,1,1,1
+access_clinic_dashboard_kpi_manager,clinic.dashboard.kpi.manager,model_clinic_dashboard_kpi,clinic_core.group_clinic_manager,1,1,1,1
+access_report_patient_view,report.patient.view,model_report_patient_view,clinic_core.group_clinic_manager,1,0,0,0
+access_report_financial_view,report.financial.view,model_report_financial_view,clinic_core.group_clinic_manager,1,0,0,0
+access_report_satusehat_view,report.satusehat.view,model_report_satusehat_view,clinic_core.group_clinic_manager,1,0,0,0

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_doctor_performance">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Laporan Kinerja Dokter</h2>
+                    <p>Periode: Bulan Ini</p>
+                    
+                    <table class="table table-sm table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th>Nama Dokter</th>
+                                <th class="text-end">Jumlah Pasien</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="lines" t-value="request.env['report.patient.view'].read_group([('date', '>=', datetime.date.today().replace(day=1))], ['doctor_id', 'visit_count'], ['doctor_id'])"/>
+                            
+                            <tr t-foreach="lines" t-as="line">
+                                <td><t t-esc="line['doctor_id'][1]"/></td>
+                                <td class="text-end"><t t-esc="line['visit_count']"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

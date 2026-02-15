@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_daily_recap" model="ir.actions.report">
+        <field name="name">Cetak Laporan Harian</field>
+        <field name="model">clinic.dashboard.kpi</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_reporting.report_daily_recap</field>
+        <field name="report_file">clinic_reporting.report_daily_recap</field>
+        <field name="binding_model_id" ref="model_clinic_dashboard_kpi"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_doctor_performance" model="ir.actions.report">
+        <field name="name">Cetak Kinerja Dokter</field>
+        <field name="model">clinic.dashboard.kpi</field> <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_reporting.report_doctor_performance</field>
+        <field name="report_file">clinic_reporting.report_doctor_performance</field>
+        <field name="binding_model_id" ref="model_clinic_dashboard_kpi"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

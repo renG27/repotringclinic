@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_dashboard_kpi" model="clinic.dashboard.kpi">
+        <field name="name">Main Dashboard</field>
+    </record>
+</odoo>

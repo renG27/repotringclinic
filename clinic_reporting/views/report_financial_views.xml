@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_report_financial_graph" model="ir.ui.view">
+        <field name="name">report.financial.view.graph</field>
+        <field name="model">report.financial.view</field>
+        <field name="arch" type="xml">
+            <graph string="Analisa Keuangan" type="line" sample="1">
+                <field name="date" type="row" interval="day"/>
+                <field name="total_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_report_financial_pivot" model="ir.ui.view">
+        <field name="name">report.financial.view.pivot</field>
+        <field name="model">report.financial.view</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisa Keuangan" sample="1" display_quantity="1">
+                <field name="product_type" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="qty" type="measure"/>
+                <field name="total_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_report_financial_view_graph" model="ir.actions.act_window">
+        <field name="name">Laporan Omzet &amp; Produk</field>
+        <field name="res_model">report.financial.view</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_group_by_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data transaksi keuangan.
+            </p>
+            <p>
+                Laporan ini akan otomatis terisi setelah Kasir melakukan validasi (Post) pada Invoice pasien.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_report_patient_graph" model="ir.ui.view">
+        <field name="name">report.patient.view.graph</field>
+        <field name="model">report.patient.view</field>
+        <field name="arch" type="xml">
+            <graph string="Analisa Pasien" type="bar" stacked="True" sample="1">
+                <field name="date" type="row" interval="day"/>
+                <field name="diagnosis_id" type="row"/>
+                <field name="visit_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_report_patient_pivot" model="ir.ui.view">
+        <field name="name">report.patient.view.pivot</field>
+        <field name="model">report.patient.view</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisa Pasien" sample="1" display_quantity="1">
+                <field name="doctor_id" type="row"/>
+                <field name="diagnosis_id" type="row"/>
+                <field name="patient_gender" type="col"/>
+                <field name="visit_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_report_patient_view_graph" model="ir.actions.act_window">
+        <field name="name">Analisa Pasien &amp; Diagnosa</field>
+        <field name="res_model">report.patient.view</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Data analisa pasien belum tersedia.
+            </p>
+            <p>
+                Laporan ini merangkum data dari setiap kunjungan medis, termasuk tren diagnosa (ICD-10) dan distribusi pasien berdasarkan dokter.
+            </p>
+        </field>
+    </record>
+</odoo>
